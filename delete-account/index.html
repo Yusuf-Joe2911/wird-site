@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حذف حساب وِرد — Delete your WIRD account</title>
+<meta name="description" content="كيف تحذف حسابك في تطبيق وِرد، وما الذي يُحذف، وكيف تطلب الحذف دون التطبيق.">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="icon.png">
+<!--
+  ============================================================
+  إيميل طلبات الحذف واسم المطوّر مكتوبين في أكتر من مكان في الملف.
+  لو اتغيّروا، غيّرهم في كل الأماكن (Ctrl+H).
+  الصفحة ما فيهاش أي سكريبت ولا مكتبات ولا مفاتيح.
+  ============================================================
+-->
+<style>
+  @font-face {
+    font-family: "Naskh";
+    src: url("fonts/NotoNaskhArabic-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Naskh";
+    src: url("fonts/NotoNaskhArabic-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-display: swap;
+  }
+
+  :root {
+    --emerald: #0B5D4B;
+    --emerald-deep: #083F34;
+    --gold: #C9973B;
+    --sand: #F3EAD7;
+    --on-sand: #6E4F17;
+    --cream: #FBF7EF;
+    --card: #FFFFFF;
+    --border: #EFE6D3;
+    --ink: #1F2A27;
+    --muted: #66736F;
+    --danger: #B3261E;
+    --hero-text: #FBF7EF;
+    --hero-muted: #BFDCD3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --emerald: #4FB596;
+      --emerald-deep: #0B4A3D;
+      --gold: #E0B25E;
+      --sand: #2D2719;
+      --on-sand: #EBD3A2;
+      --cream: #101614;
+      --card: #18211E;
+      --border: #26332F;
+      --ink: #ECE6D9;
+      --muted: #A2AEA9;
+      --danger: #F2B8B5;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "Naskh", "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+    font-size: 17px;
+    line-height: 1.85;
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 0 20px 48px; }
+
+  header.hero {
+    background: var(--emerald-deep);
+    color: var(--hero-text);
+    padding: 36px 20px 32px;
+    text-align: center;
+  }
+  header.hero img {
+    width: 72px; height: 72px;
+    border-radius: 18px;
+    display: block; margin: 0 auto 14px;
+  }
+  header.hero h1 { margin: 0; font-size: 1.6rem; line-height: 1.5; }
+  header.hero p { margin: 6px 0 0; color: var(--hero-muted); font-size: 0.95rem; }
+
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-top: 20px;
+  }
+  h2 { margin: 0 0 8px; font-size: 1.2rem; color: var(--emerald); line-height: 1.6; }
+  h3 { margin: 16px 0 4px; font-size: 1.02rem; }
+  p { margin: 0 0 10px; }
+  ul, ol { margin: 0 0 10px; padding-inline-start: 1.3em; }
+  li { margin-bottom: 4px; }
+  ol { list-style: arabic-indic; }
+  .muted { color: var(--muted); font-size: 0.93rem; }
+
+  .path {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    margin: 6px 0 12px;
+  }
+  .chip {
+    background: var(--sand);
+    color: var(--on-sand);
+    border-radius: 999px;
+    padding: 2px 14px;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .arrow { color: var(--muted); }
+
+  .note {
+    background: var(--sand);
+    color: var(--on-sand);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 0.95rem;
+  }
+
+  a.button {
+    display: inline-block;
+    background: var(--emerald);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 12px;
+    padding: 10px 22px;
+    margin: 6px 0 10px;
+  }
+  @media (prefers-color-scheme: dark) { a.button { color: #0B2A23; } }
+  a.button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  a { color: var(--emerald); }
+  .email { direction: ltr; unicode-bidi: isolate; font-weight: 700; }
+
+  .warn { color: var(--danger); font-weight: 700; }
+
+  section.en { direction: ltr; text-align: left; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.65; font-size: 16px; }
+  section.en h2 { color: var(--emerald); }
+
+  footer { text-align: center; margin-top: 28px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="icon.png" alt="شعار وِرد">
+  <h1>حذف حسابك في وِرد</h1>
+  <p>تطبيق وِرد لحفظ القرآن الكريم · المطوّر: <bdi>WIRD | وِرد</bdi></p>
+</header>
+
+<main>
+
+  <section>
+    <h2>١. احذف حسابك من داخل التطبيق</h2>
+    <p>هذه أسرع طريقة، ويتم الحذف فورًا:</p>
+    <div class="path" aria-label="مسار الحذف في التطبيق">
+      <span class="chip">⚙️ الإعدادات</span><span class="arrow">←</span>
+      <span class="chip">حسابي</span><span class="arrow">←</span>
+      <span class="chip">حذف الحساب</span>
+    </div>
+    <ol>
+      <li>افتح وِرد وادخل بحسابك.</li>
+      <li>من ⚙️ <b>الإعدادات</b> اضغط <b>«حسابي»</b> لتفتح صفحة «ملفي»، وانزل إلى آخرها.</li>
+      <li>اضغط <b>«حذف الحساب»</b>، واقرأ ما سيُحذف، ثم اضغط «متابعة».</li>
+      <li>اكتب الجملة <b>«احذف حسابي»</b>، ثم اضغط <b>«احذف حسابي نهائيًا»</b>.</li>
+    </ol>
+    <p class="warn">الحذف نهائي، ولا يمكن استرجاع الحساب بعده.</p>
+  </section>
+
+  <section>
+    <h2>٢. اطلب الحذف بدون التطبيق</h2>
+    <p>إن لم تستطع فتح التطبيق، أرسل لنا رسالة <b>من نفس البريد الإلكتروني المسجَّل به حسابك في وِرد</b>، حتى نتأكد أن الحساب حسابك:</p>
+    <a class="button" href="mailto:wird.app.support@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AD%D8%B0%D9%81%20%D8%AD%D8%B3%D8%A7%D8%A8%20%D9%88%D9%90%D8%B1%D8%AF&amp;body=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%0A%D8%A3%D8%B1%D8%AC%D9%88%20%D8%AD%D8%B0%D9%81%20%D8%AD%D8%B3%D8%A7%D8%A8%D9%8A%20%D9%81%D9%8A%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%88%D9%90%D8%B1%D8%AF%20%D9%88%D9%83%D9%84%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%D9%87.%0A%0A%D8%A7%D9%84%D8%A5%D9%8A%D9%85%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D9%91%D9%84%20%D8%A8%D9%87%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%3A%20%0A%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%20(%D8%B7%D8%A7%D9%84%D8%A8%20%2F%20%D9%85%D8%B9%D9%84%D9%91%D9%85%20%2F%20%D9%88%D9%84%D9%8A%D9%91%20%D8%A3%D9%85%D8%B1)%3A%20%0A%0A%D8%B4%D9%83%D8%B1%D9%8B%D8%A7.">أرسل طلب الحذف بالبريد</a>
+    <p>أو اكتب بنفسك إلى: <span class="email">wird.app.support@gmail.com</span><br>
+      وضع في العنوان: «طلب حذف حساب وِرد».</p>
+    <ul>
+      <li>ننفّذ الطلب خلال <b>٣٠ يومًا</b> على الأكثر، ونرسل لك ردًّا عندما يتم الحذف.</li>
+      <li>إن وصلنا الطلب من بريد غير المسجَّل بالحساب، نراسل البريد المسجَّل أولًا للتأكد.</li>
+    </ul>
+    <div class="note">إن كنت صغيرًا، فاطلب من أبيك أو أمك أن يرسلا الطلب معك.</div>
+  </section>
+
+  <section>
+    <h2>٣. ما الذي يُحذف؟</h2>
+    <h3>لكل الحسابات</h3>
+    <ul>
+      <li>حساب الدخول (البريد الإلكتروني وكلمة المرور) وملفك الشخصي.</li>
+      <li>كل بياناتك في وِرد: الحفظ والمراجعة والخطط والإشعارات، وبيانات أجهزتك المستخدمة لإرسال الإشعارات.</li>
+      <li>التسجيلات الصوتية التي رفعتها (تلاواتك، أو ردود المعلّم الصوتية وشروحه).</li>
+    </ul>
+    <h3>حساب المعلّم</h3>
+    <ul>
+      <li>تُحذف حلقاتك بكل ما فيها: الواجبات والدروس والتقييمات وتسجيلات الطلاب فيها.</li>
+    </ul>
+    <h3>حساب وليّ الأمر</h3>
+    <ul>
+      <li>يُحذف ربطك بأبنائك فقط.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>٤. ما الذي يبقى؟</h2>
+    <ul>
+      <li>إذا حذف المعلّم حسابه: تبقى حسابات طلابه كما هي، ويبقى الحفظ الذي أكّده «مؤكَّدًا» لكن بدون اسمه.</li>
+      <li>إذا حذف وليّ الأمر حسابه: تبقى حسابات أبنائه كما هي.</li>
+      <li>لا نحتفظ بنسخة من بياناتك بعد الحذف لأي غرض آخر. إن وُجدت نسخ احتياطية تلقائية لقاعدة البيانات، فقد تبقى فيها بياناتك لفترة قصيرة ثم تُستبدل.</li>
+    </ul>
+  </section>
+
+  <section class="en" lang="en" dir="ltr">
+    <h2>Delete your WIRD account (English)</h2>
+    <p><b>App:</b> WIRD (وِرد), Quran memorization · <b>Developer:</b> WIRD | وِرد</p>
+    <p><b>In the app:</b> Settings ⚙️ → «حسابي» (My account, opens «ملفي») → scroll to the bottom → «حذف الحساب» (Delete account) → type «احذف حسابي» → confirm. Deletion is immediate and permanent.</p>
+    <p><b>Without the app:</b> email <a href="mailto:wird.app.support@gmail.com?subject=WIRD%20account%20deletion%20request">wird.app.support@gmail.com</a> from the email address registered to your WIRD account, with the subject “WIRD account deletion request”. We complete requests within 30 days and reply when done.</p>
+    <p><b>Deleted:</b> your sign-in account and profile, all data linked to it (memorization, reviews, plans, notifications, device push tokens), and audio recordings you uploaded. A teacher’s circles are deleted with everything in them (assignments, lessons, grades, students’ recordings in those circles). A parent’s links to their children are removed.</p>
+    <p><b>Kept:</b> other users’ accounts stay (students of a deleted teacher, children of a deleted parent). Memorization a deleted teacher confirmed stays confirmed, without their name. We keep no copy of your data; if automatic database backups exist, they may hold it briefly before they are replaced.</p>
+  </section>
+
+  <footer class="muted">
+    وِرد · آخر تحديث: ديسمبر ٢٠٢٦
+  </footer>
+</main>
+</body>
+</html>
